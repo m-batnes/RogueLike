@@ -8,7 +8,7 @@ class EventHandler(tcod.event.EventDispatch[Action]):
         raise SystemExit()
 
     def ev_keydown(self, event: tcod.event.KeyDown) -> Optional[Action]:
-        action: Optinal[Action] = None
+        action: Optional[Action] = None
 
         key = event.sym
 
@@ -21,7 +21,7 @@ class EventHandler(tcod.event.EventDispatch[Action]):
         elif key == tcod.event.KeySym.RIGHT:
             action = MovementAction(dx = 1, dy = 0)
 
-        elif key == tcod.event.K_ESCAPE:
+        elif key == tcod.event.KeySym.ESCAPE:
             action =EscapeAction()
 
         return action

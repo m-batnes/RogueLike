@@ -1,6 +1,7 @@
 
 from __future__ import annotations
 from typing import TYPE_CHECKING
+
 if TYPE_CHECKING:
     from engine import Engine
     from entity import Entity
@@ -17,7 +18,6 @@ class Action:
 class EscapeAction(Action):
     def perform(self, engine: Engine, entity: Entity) -> None:
         raise SystemExit()
-
 
 class MovementAction(Action):
     def __init__(self, dx: int, dy: int):
