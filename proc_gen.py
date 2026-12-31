@@ -7,7 +7,7 @@ from game_map import GameMap
 import tile_types
 
 if TYPE_CHECKING:
-    from entity import Entity
+    from engine import engine
 
 class RectangularRoom:
     def __init__(self, x: int, y: int, width: int, height: int):
@@ -79,10 +79,11 @@ def generate_dungeon(
         map_width: int,
         map_height: int,
         max_monsters_per_room: int,
-        player: Entity
+        engine: Engine,
 ) -> GameMap:
-        # generate a new dungeon area
-        dungeon = GameMap(map_width, map_height, entities = [player])
+        # generate a new dungeon map
+        player = engine.player
+        dungeon = GameMap(engine, map_width, map_height, entities = [player])
 
         rooms: List[RectangularRoom] = []
 
@@ -106,7 +107,7 @@ def generate_dungeon(
 
             if len(rooms) == 0:
                 # first room, where the player starts
-                player.x, player.y = new_room.center
+                player.place(*new_room.center, dungeon)
             else:  # all rooms after the first
                 # dig out a tunnel between this room and the previous
                 for x, y in tunnel_between(rooms[-1].center, new_room.center):
